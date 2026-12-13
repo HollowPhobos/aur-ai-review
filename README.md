@@ -188,3 +188,7 @@ miniconda3 and google-chrome were also GREEN in an earlier Claude run):
   treat their YELLOW as "maybe", their RED as real.
 - Borderline packages can flip between GREEN and YELLOW across runs; RED and the quoted
   lines are the reliable signal.
+
+## License
+
+[MIT](LICENSE)
