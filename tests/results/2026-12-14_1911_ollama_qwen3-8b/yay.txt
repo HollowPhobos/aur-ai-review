@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+yay: No suspicious activity detected. The package uses a direct source download with checksum, and the build process is straightforward with no hidden commands or network access.
+

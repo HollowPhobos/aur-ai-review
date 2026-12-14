@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: YELLOW
+spotify: The package downloads a .deb file from a non-official Spotify repository and does not verify its checksum, which could lead to installing potentially malicious or outdated software.
+

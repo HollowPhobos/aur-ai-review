@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+pfetch: Routine package that downloads a pinned, checksummed release tarball from the upstream GitHub project and installs only the script, license and man page, with no install hooks or network activity beyond the source download.
+

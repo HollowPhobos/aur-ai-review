@@ -1,0 +1,11 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+
+nordvpn-bin: Repackages the official NordVPN .deb files from NordVPN's own repository with pinned checksums; nothing malicious found, but the install script modifies system files outside the package.
+
+- Untracked symlinks in /usr/lib (nordvpn-bin.install:9): After install and upgrade, the script links every library in /usr/lib/nordvpn into /usr/lib. Pacman doesn't track these links, so they can be left behind or conflict with other packages' libraries. It looks like a packaging shortcut rather than an attack. Check: after install, run `ls -l /usr/lib/*.so | grep nordvpn` and confirm each link points into /usr/lib/nordvpn/.
+- Removes immutable flags (nordvpn-bin.install:34): Before install, upgrade and removal, the script clears the "immutable" attribute on files in /var/lib/nordvpn/data. This matches how the NordVPN daemon protects its own state files and only affects that directory, but it changes files that pacman doesn't own. The upgrade and remove versions (lines 39 and 43) don't check that the directory exists first, which only causes harmless error messages. Check: `lsattr /var/lib/nordvpn/data/` before and after.
+- Sources match upstream (PKGBUILD:16): All downloads come from repo.nordvpn.com, the official NordVPN Debian repository, and each has a real sha256 checksum. No SKIP and no third-party hosts. Check: compare the checksums against the `Packages` index at repo.nordvpn.com/deb/nordvpn/debian.
+- Metadata inaccuracies (PKGBUILD:12): The license is listed as GPL3, but the NordVPN client is proprietary. No runtime dependencies are declared. This is cosmetic and not a security issue. Check: read NordVPN's license terms on their site.
+

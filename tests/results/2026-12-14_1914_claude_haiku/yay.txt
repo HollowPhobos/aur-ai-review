@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+yay: Points to the upstream GitHub release tarball for v13.1.0 with a pinned SHA-256, has no install scripts, and builds with the project's own Makefile. I did not download the tarball, so the hash is unverified.
+

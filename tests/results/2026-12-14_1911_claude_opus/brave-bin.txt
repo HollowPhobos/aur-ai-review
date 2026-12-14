@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+brave-bin: Routine binary repackaging of the official Brave release from github.com/brave/brave-browser with pinned checksums, no install script, and no network or system changes beyond the standard setuid Chromium sandbox.
+

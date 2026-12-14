@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+brave-bin: Routine binary package that downloads the official Brave browser release from GitHub, extracts it with bsdtar, and installs it under /opt with a wrapper script and desktop entry.
+

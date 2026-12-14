@@ -1,0 +1,6 @@
+date:     2026-12-14T19:10:22+01:00
+backend:  ollama
+model:    gemma4:12b
+reviewer: 69ad406+dirty
+prompt:   b2dcf183619e
+average: 3.2s

@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+pipes.sh: Routine package that fetches the upstream GitHub release tarball (v1.3.0) with a pinned sha256 and runs only `make install` plus copying the license and README, with no install script, network access at build time, or obfuscation.
+

@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+teamviewer: Routine repackaging of the official TeamViewer .deb from dl.teamviewer.com with pinned checksums; nothing suspicious found.
+

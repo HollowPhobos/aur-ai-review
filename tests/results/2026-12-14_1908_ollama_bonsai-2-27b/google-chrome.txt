@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+google-chrome: Routine AUR package for Google Chrome stable with standard checksums, official source URLs, and no suspicious build-time code execution.
+

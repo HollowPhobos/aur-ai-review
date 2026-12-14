@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+visual-studio-code-bin: Routine AUR package for the official VS Code binary with standard checksums and no suspicious build-time code execution.
+

@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+yay: Source is the official Jguer/yay GitHub release tarball with a pinned sha256, no .install script, and the build/package steps only run the upstream Makefile.
+

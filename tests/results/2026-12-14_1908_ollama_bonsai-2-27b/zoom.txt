@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+zoom: Routine AUR package for Zoom client with standard dependencies and a checksummed source download from the official Zoom domain.
+

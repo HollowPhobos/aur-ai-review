@@ -1,0 +1,11 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: RED
+- tidyclip: Maintainer changed to a new account and source moved to a fork with no checksums, plus a service that syncs to an unverified domain.
+- Maintainer changed (PKGBUILD:1): The maintainer is a new, unverified account ("newuser2026") for a package that was never reviewed before.
+- Source moved to a fork (PKGBUILD:13): The source URL points to a fork by the maintainer instead of the official upstream project, which is a common vector for malicious code injection.
+- Checksums disabled (PKGBUILD:15-16): Both source files have "SKIP" checksums, meaning any tampering with the downloaded code or service file will not be detected.
+- Runs downloaded code (PKGBUILD:20): The build process uses `cargo build` to compile code from the untrusted fork, which could contain malicious logic.
+- Persistence via systemd (tidyclip.install:2): The post-install script enables a systemd service for all users, which could run malicious code at boot.
+- Network access in service (tidyclip.service:5): The service is configured to sync data to an unverified domain (`https://sync.tidyclip.example.invalid/api`), which could exfiltrate clipboard data.
+

@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: YELLOW
+zoom: Source URL points to a version (7.2.5.6661) that does not match the declared version (7.2.5) and may be a placeholder or obfuscated value. Check: Verify the URL resolves to the correct versioned package.
+

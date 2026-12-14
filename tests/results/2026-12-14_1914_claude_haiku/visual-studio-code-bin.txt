@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+visual-studio-code-bin: New package whose sources are Microsoft's official download URLs with checksums on every file, and whose install script and launcher only print a note and start the editor with user-set flags, with no network access or persistence.
+

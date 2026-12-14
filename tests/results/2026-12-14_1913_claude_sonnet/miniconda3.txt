@@ -1,0 +1,11 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+miniconda3: Repackages the official Anaconda installer from the upstream domain with checksums, but runs it at build time and has a few oddities worth a quick look.
+
+- Runs downloaded installer at build time (PKGBUILD:29): The package executes the Miniconda shell installer, which then installs a prebuilt Python and conda binaries (possibly fetching nothing more, but it is an opaque binary bundle) into /opt/miniconda3. That is inherent to this package, but it means you are trusting Anaconda's binaries rather than building from source. Check: Compare the sha512 in PKGBUILD:20-21 against the hash listed at https://repo.anaconda.com/miniconda/ (they publish SHA256, so also verify with `sha256sum` on the downloaded file against that page).
+- Odd LD_PRELOAD assignment (PKGBUILD:26): It sets a variable to the fakeroot library path without exporting it, so it likely has no effect. It is not malicious on its own but is sloppy. Check: Confirm the path is the standard fakeroot library with `pacman -Ql fakeroot`.
+- Version/pattern mismatch (.nvchecker.toml:4, PKGBUILD:10): The update checker looks for py312 files while the package uses py313, so automated update tracking may be wrong or follow a different build. Not a security issue, but indicates loose maintenance. Check: Open https://repo.anaconda.com/miniconda/ and confirm the py313 26.7.1-1 file exists.
+- Install script only prints text (miniconda3.install:1-11): It does not modify ~/.bashrc or /etc itself; it only shows suggested commands to the user. Check: Read the file yourself; it contains just an echo.
+- Maintainer/contributors (PKGBUILD:1-6): New review, no history to compare, so I cannot tell whether the maintainer changed. Check: Look at the AUR package page and the git log for the maintainer history.
+

@@ -1,0 +1,10 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+nordvpn-bin: Sources are official NordVPN .deb files with pinned checksums, but the package has a new maintainer-of-record and an install script that touches system library paths and file attributes, so it deserves a quick manual look.
+
+- Install script modifies /usr/lib and file attributes (nordvpn-bin.install:9-15, 32-43): it symlinks NordVPN's bundled .so files into the global /usr/lib directory and runs chattr -i on files in /var/lib/nordvpn/data. Symlinking private libraries into the system library path can shadow or conflict with other packages' libraries. Check: after building, run `tar tf` on the package to list /usr/lib/nordvpn/*.so, and verify none of those names collide with libraries from other installed packages (`pacman -F <name>`).
+- Unquoted, unguarded shell in hooks (nordvpn-bin.install:11, 22, 34, 39, 43): unquoted variables and glob paths are passed to ln, unlink and chattr. The chattr calls in pre_upgrade and pre_remove aren't guarded by a directory check, so they may error out. This is sloppy rather than malicious. Check: read the hook functions and confirm they only touch /usr/lib/ and /var/lib/nordvpn/.
+- Closed-source binary payload (PKGBUILD:16-25, 29): the package extracts vendor binaries (including a root daemon, nordvpnd, moved into /usr/bin) from the .deb. The URLs match the official repo.nordvpn.com and the checksums are pinned, so the origin is legitimate, but the contents can't be audited. Check: compare the sha256sums with those from NordVPN's official repository listing, and review the .deb contents with `bsdtar -tf` before installing.
+- Maintainer is an individual with a Tuta address (PKGBUILD:1): this is a first review, so there's no history to compare, and the maintainer line is the only provenance information. Check: look at the AUR page for the package's maintainer history and comments, and compare the PKGBUILD against the prior maintainers' versions.
+

@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+pipes.sh: Routine new package that fetches the upstream v1.3.0 GitHub release tarball with a SHA-256 checksum, installs it with the project's own Makefile, and has no install scripts or network access beyond the source download.
+

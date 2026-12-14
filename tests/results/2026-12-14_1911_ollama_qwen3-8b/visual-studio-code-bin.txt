@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+visual-studio-code-bin: The package uses official sources, has proper checksums, and no suspicious behavior detected.
+

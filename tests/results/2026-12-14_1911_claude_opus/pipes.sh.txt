@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+pipes.sh: Routine package that downloads the official upstream GitHub release tarball with a pinned sha256 checksum and installs it via the project's own Makefile, with no install script or network access beyond the source download.
+

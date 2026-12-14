@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+pfetch: Routine package that downloads the upstream GitHub release tarball (Un1q32/pfetch 1.11.0) with a pinned sha256 and only installs the script, license and man page. It has no .install script, no network access at build time and no extra dependencies.
+

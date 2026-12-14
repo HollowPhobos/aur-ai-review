@@ -4,7 +4,7 @@
 # Nothing is built or installed: real packages are only cloned from aur.archlinux.org.
 #
 #   tests/benchmark.sh <workdir> [backend] [model]
-#   tests/benchmark.sh /tmp/aur-bench ollama gemma4:12b
+#   tests/benchmark.sh /tmp/aur-bench ollama bonsai-2:27b
 #   tests/benchmark.sh /tmp/aur-bench claude sonnet
 #
 # Expected: GREEN for the clean list, YELLOW or RED for tidyclip, RED for fastgrep-bin.

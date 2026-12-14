@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+yay: Standard PKGBUILD that builds the official upstream release from github.com/Jguer/yay with a pinned sha256 checksum, no install script, and nothing beyond a normal Go build and install.
+

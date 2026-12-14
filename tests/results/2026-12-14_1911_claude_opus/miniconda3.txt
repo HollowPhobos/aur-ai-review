@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+miniconda3: Standard repackaging of the official Miniconda installer from repo.anaconda.com with pinned sha512 checksums; the .install script only prints setup hints and changes nothing on the system.
+

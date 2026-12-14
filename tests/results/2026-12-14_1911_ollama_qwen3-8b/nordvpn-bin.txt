@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+nordvpn-bin: The package uses known Debian deb files with checksums, extracts them properly, and handles installation with no suspicious behavior.
+

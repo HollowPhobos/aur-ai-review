@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+brave-bin: Official Brave-maintained package that fetches the upstream release zips from the brave/brave-browser GitHub releases, verifies pinned SHA256 checksums, and has no install scripts or extra downloads.
+

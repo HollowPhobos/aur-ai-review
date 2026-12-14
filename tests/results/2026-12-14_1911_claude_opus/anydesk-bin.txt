@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+anydesk-bin: Routine binary repackaging that downloads from the official download.anydesk.com with pinned checksums; it installs its files and systemd service only into the package and does not enable the service.
+

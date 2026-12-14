@@ -1,0 +1,5 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: GREEN
+zoom: Video Conferencing and Web Conferencing Service
+

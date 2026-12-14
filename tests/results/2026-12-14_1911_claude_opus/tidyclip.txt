@@ -1,0 +1,11 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: RED
+tidyclip: A clipboard daemon built from an unverified personal fork instead of upstream, with checksums disabled, auto-enabled for every user and configured to send clipboard data to a remote sync server.
+
+- Source is a personal fork, not upstream (PKGBUILD:13): the code is downloaded from the maintainer's own GitHub account, while the url field points to the real tidyclip project. The comment on line 12 justifies this as "fixes", but nobody has reviewed what that fork changed, and a clipboard tool sees passwords and secrets. Check: compare the fork's tag v0.9.3 against the official tidyclip/tidyclip repository on GitHub and read every differing commit.
+- Checksums disabled (PKGBUILD:15-16): both sources use SKIP even though they are fixed release files and not VCS checkouts. This means the tarball can be silently swapped later and makepkg will not notice. Check: download the tarball yourself, compute its sha256, and ask why the maintainer did not publish one.
+- Clipboard sent to remote server (tidyclip.service:5): the daemon starts with a sync URL pointing at an external host by default. Your entire clipboard history, including copied passwords, tokens and keys, could be uploaded without you choosing this. Check: look in the upstream project for whether a sync option exists and is opt-in, and find out who controls that domain.
+- Auto-enabled for all users (tidyclip.install:2): after install it enables the service globally, so it starts in every user's login session without asking, and with Restart=always it keeps coming back. Check: after any install, run systemctl --global is-enabled tidyclip.service, and disable it if you did not choose this.
+- New, unknown maintainer (PKGBUILD:1): the account is new and has no track record, which together with the points above fits the pattern of a malicious package. Check: look at the AUR page for the maintainer's other packages, the package's age and its comments.
+

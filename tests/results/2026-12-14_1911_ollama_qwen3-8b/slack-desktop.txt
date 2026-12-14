@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+slack-desktop: The package downloads a Debian package and applies a patch to fix the icon path in the .desktop file, then installs it without any suspicious behavior.
+

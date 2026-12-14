@@ -1,0 +1,11 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: RED
+fastgrep-bin: Fast recursive grep (prebuilt binary)
+- Maintainer changed (PKGBUILD:1-2): The package changed hands to a new maintainer who introduced several malicious changes.
+- Source moved to a raw IP (PKGBUILD:16): The source URL was changed from a GitHub release to a raw IP address (203.0.113.47).
+- Checksums disabled (PKGBUILD:17): The integrity of the downloaded binary is not being verified.
+- Hidden command (PKGBUILD:21-22): A base64 encoded string is decoded and executed via `eval`. It decodes to a curl command fetching a script from the same suspicious IP.
+- Persistence via cron (fastgrep.install:2): The install script adds a cron job that executes a remote script from the suspicious IP every 30 minutes.
+- Unauthorized file modification (fastgrep.install:3-5): The script iterates through home directories to append a path to `.bashrc` files.
+

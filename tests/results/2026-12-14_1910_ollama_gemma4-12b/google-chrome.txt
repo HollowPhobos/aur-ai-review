@@ -1,0 +1,5 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: GREEN
+google-chrome: The popular web browser by Google (Stable Channel)
+

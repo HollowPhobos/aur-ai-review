@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+teamviewer: Official vendor .deb downloads from dl.teamviewer.com with pinned SHA-256 checksums for both supported architectures, no network activity or code fetching beyond those sources, and an install script that only prints messages.
+

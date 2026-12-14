@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+visual-studio-code-bin: Routine repackaging of Microsoft's official VS Code .deb from update.code.visualstudio.com with pinned sha256 checksums, a simple launcher script, and an .install file that only prints a note (no network, no writes outside the package).
+

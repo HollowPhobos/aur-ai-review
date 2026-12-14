@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+miniconda3: Routine AUR package for the official Anaconda Miniconda installer with standard checksums and no suspicious build-time code execution.
+

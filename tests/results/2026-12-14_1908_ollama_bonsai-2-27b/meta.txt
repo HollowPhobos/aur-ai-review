@@ -1,0 +1,6 @@
+date:     2026-12-14T19:08:55+01:00
+backend:  ollama
+model:    bonsai-2:27b
+reviewer: 69ad406+dirty
+prompt:   b2dcf183619e
+average: 5.8s

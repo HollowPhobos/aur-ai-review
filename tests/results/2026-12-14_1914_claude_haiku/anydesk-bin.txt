@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+anydesk-bin: Installs the vendor's own AnyDesk tarballs from download.anydesk.com with pinned SHA-256 checksums, and the build only copies files into place. The install script, which does nothing beyond printing a warning about enabling the systemd unit, does no network access and does not enable the service.
+

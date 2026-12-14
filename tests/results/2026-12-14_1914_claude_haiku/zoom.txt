@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+zoom: Repackages Zoom's official 7.2.5 binary from zoom.us over HTTPS with a sha512 checksum, and `package()` only copies the bundled files into place; no install scripts or build-time downloads, and `.SRCINFO` matches the PKGBUILD.
+

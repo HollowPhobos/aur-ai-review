@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+anydesk-bin: Routine binary package for AnyDesk with standard upstream sources, checksums, and no suspicious build-time code execution.
+

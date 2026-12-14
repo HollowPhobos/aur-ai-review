@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+slack-desktop: Routine repackaging of the official Slack .deb from Slack's own download server, with checksums, no install script, and a small patch that only adjusts the desktop launcher (GTK3 flag and icon name).
+

@@ -1,0 +1,6 @@
+date:     2026-12-14T19:14:16+01:00
+backend:  claude
+model:    haiku
+reviewer: 69ad406+dirty
+prompt:   b2dcf183619e
+average: 7.6s

@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+brave-bin: The package provides a binary release of Brave browser with proper checksums and no suspicious behavior.
+

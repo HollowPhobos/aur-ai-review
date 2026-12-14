@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+visual-studio-code-bin: Routine packaging of the official Microsoft VS Code .deb, downloaded from Microsoft's own update server with pinned checksums; the install script only prints a note and the launcher only reads your optional flags file.
+

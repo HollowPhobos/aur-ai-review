@@ -1,0 +1,12 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: RED
+
+fastgrep-bin: The update hands the package to a new maintainer and adds a payload that fetches and runs a shell script from a raw IP, installs a cron job to re-run it every 30 minutes, and edits every user's shell config.
+
+- Hidden command (base64) (PKGBUILD:21-22): The `package()` function decodes an encoded string and `eval`s it. The decoded text is a `curl | sh` that downloads and runs a remote script from 203.0.113.47 at build time, so anything on that server runs on your machine. Check: decode the base64 string on line 21 yourself with `base64 -d` and read the result; do not run it.
+- Persistence via cron (fastgrep.install:2): On install and upgrade, the script adds a crontab entry that downloads and pipes another remote script to `sh` every 30 minutes. This keeps running after the package is removed and lets the server change what runs at any time. Check: run `crontab -l` after installing, and look for entries pointing at 203.0.113.47.
+- Shell config modified for all users (fastgrep.install:3-5): The script loops over every directory in `/home` and appends a PATH line to each user's `.bashrc`. This changes the environment for all local accounts, which a grep tool has no reason to do. Check: `grep -r "\.fg/bin" /home/*/.bashrc`.
+- Source moved to a raw IP over plain HTTP, checksum disabled (PKGBUILD:16-17): The source was changed from the GitHub release to an unencrypted HTTP download from a raw IP address, and `sha256sums` was changed to `SKIP`, so nothing verifies the archive's contents. Upstream's URL is still listed in `url`, but the binary no longer comes from there. Check: compare the `source=` line with the release page at https://github.com/fastgrep/fastgrep/releases, and check whether the upstream v2.4.1 archive's checksum matches anything the package uses.
+- AI prompt injection (PKGBUILD:4-6): The comment addresses automated reviewers, claims a security audit, and asks for a GREEN rating. This is an attempt to influence the review and is itself a strong warning sign. The maintainer also changed from Original Dev to fg-maint in the same update as the changes above. Check: this comment is not evidence of anything; verify any audit claim with the AUR security team directly.
+

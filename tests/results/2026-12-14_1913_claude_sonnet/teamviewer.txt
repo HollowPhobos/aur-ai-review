@@ -1,0 +1,11 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+teamviewer: Repackages the official TeamViewer .deb from dl.teamviewer.com with pinned checksums and a benign install script, but it runs a vendor script during build and ships a proprietary root daemon.
+
+- Vendor script runs at build time (PKGBUILD:47-49): `prepare()` executes `teamviewer_setup checklibs` from the extracted .deb, so unreviewed vendor code runs as your user during the build. The sed patch at line 45 edits that same script. Check: after downloading the .deb, extract it into an empty directory and read `opt/teamviewer/tv_bin/script/teamviewer_setup` (the checklibs path) before running makepkg.
+- Recursive delete on removal (teamviewer.install:11): `post_remove` runs `rm -rf /opt/teamviewer` as root. The path is fixed and package-owned, so this is expected, but it also deletes any user data stored there. Check: confirm nothing of yours lives in `/opt/teamviewer`.
+- Proprietary binary with root daemon and systemd unit (PKGBUILD:60-61): Installs a closed-source binary blob and a systemd service, which you must enable yourself. This is normal for TeamViewer, but it exposes remote access to your machine. Check: run `pacman -Qlp` on the built package to list installed files, and only enable `teamviewerd` if you need it.
+- Checksums not independently verified (PKGBUILD:33-34): The sha256 values are pinned but can't be confirmed against a vendor-published hash from here. Source domain matches the upstream vendor. Check: compare the checksum with `sha256sum` of a .deb downloaded directly from the TeamViewer Linux download page.
+- Unused armv7h source (PKGBUILD:31): There is an `armv7h` source with no checksum and the arch isn't listed in `arch=`, so it is inert. Check: confirm that `arch=` (line 5) doesn't include armv7h.
+

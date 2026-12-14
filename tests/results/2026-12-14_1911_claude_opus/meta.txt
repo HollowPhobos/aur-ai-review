@@ -1,0 +1,6 @@
+date:     2026-12-14T19:11:45+01:00
+backend:  claude
+model:    opus
+reviewer: 69ad406+dirty
+prompt:   b2dcf183619e
+average: 5.4s

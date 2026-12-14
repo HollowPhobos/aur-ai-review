@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: YELLOW
+tidyclip: The package uses a forked source repository with a different maintainer and skips checksums, which could indicate potential tampering or unauthorized changes. Check: Verify the source URL matches the official upstream repository and ensure checksums are properly enabled for integrity.
+

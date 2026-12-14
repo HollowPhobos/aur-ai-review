@@ -1,0 +1,5 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: GREEN
+anydesk-bin: The Fast Remote Desktop Application.
+

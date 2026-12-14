@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+slack-desktop: Routine AUR package that extracts an official Slack .deb, applies a small desktop-file patch, and cleans up the extracted contents.
+

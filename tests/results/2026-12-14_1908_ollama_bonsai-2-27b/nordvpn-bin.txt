@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+nordvpn-bin: Routine AUR package that downloads official NordVPN .deb files with SHA256 checksums and installs them with standard post-install hooks.
+

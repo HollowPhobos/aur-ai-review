@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+slack-desktop: Official Slack 4.53.287 .deb from Slack's own download host with pinned b2sums, no install scripts or network access during build, and a patch that only edits the desktop launcher.
+

@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+pfetch: Standard new package for the upstream pfetch POSIX shell system info tool; source points to the upstream GitHub release tarball, the checksum is present, and the package only installs the script, license, and man page with no build-time or install-time network access.
+

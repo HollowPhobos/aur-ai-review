@@ -1,0 +1,12 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: RED
+
+tidyclip: A new, unreviewed package from an unknown maintainer builds an unpinned fork and installs a clipboard daemon that is auto-enabled for all users and sends data to a remote sync server.
+
+- Clipboard sync to remote server (tidyclip.service:5): The daemon runs with `--sync-url` pointing to an external host, so everything copied (passwords, tokens, private text) can be uploaded. Check: Run `tidyclip --help` from upstream docs to see what sync does; confirm the domain is documented by the real upstream project, and review the fork's source for what is sent.
+- Checksums disabled on source (PKGBUILD:15-16): Both the tarball and service file use SKIP, so the downloaded fork code is not verified and can change at any time without the PKGBUILD changing. Check: Download the tarball yourself, review it, and compare against a pinned sha256 (`makepkg -g`).
+- Source is an unvetted personal fork (PKGBUILD:12-13): The source comes from github.com/newuser2026/tidyclip, not the upstream `tidyclip` org in `url`. The "fork with fixes" is unreviewed code that is compiled and run as a clipboard-reading daemon. Check: Open the fork on GitHub, diff it against upstream (`git diff upstream..fork`), and check account age and history.
+- Auto-enabled for all users (tidyclip.install:2): The install hook runs `systemctl --global enable`, starting the daemon for every user on the system without consent, with `Restart=always`. Check: Prefer no enable in the hook; users should enable it themselves with `systemctl --user enable`.
+- New/anonymous maintainer (PKGBUILD:1): The maintainer is a new account with a placeholder `.invalid` email, so it is untraceable and has no track record. Check: Look at the AUR account's other packages, age, and comments, and compare with the upstream project's maintainers.
+

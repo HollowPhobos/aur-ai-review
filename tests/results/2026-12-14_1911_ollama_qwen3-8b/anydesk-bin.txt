@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+anydesk-bin: The package installs AnyDesk binaries and dependencies without executing external code or modifying system settings.
+

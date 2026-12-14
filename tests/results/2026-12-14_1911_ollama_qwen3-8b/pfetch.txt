@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+pfetch: No suspicious activity detected; package is safe to build and install.
+

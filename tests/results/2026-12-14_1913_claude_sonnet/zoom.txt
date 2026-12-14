@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+zoom: Routine repackaging of the official Zoom tarball from zoom.us with a pinned sha512 checksum, no .install script, and a package() that only copies opt and usr into the package.
+

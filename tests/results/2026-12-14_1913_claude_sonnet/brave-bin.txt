@@ -1,0 +1,10 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+brave-bin: Source is the official brave/brave-browser GitHub release with sha256 checksums and no install script, but a few details deserve a quick look.
+- Setuid sandbox (PKGBUILD:52): The package sets chrome-sandbox to mode 4755 (setuid root). This is common for Chromium-based browsers, but it gives that binary root privileges. Check: confirm the file comes from the official zip (`bsdtar -tvf` on the downloaded archive) and compare with the official `brave-bin` AUR/Brave packaging.
+- Maintainer line claims Brave itself (PKGBUILD:1): It says "brave <aur-release@brave.com>", which may be accurate or may be a spoofed claim, and the AUR page is the authority. Check: open the AUR page for brave-bin and see who the actual maintainer is, and whether it has changed recently.
+- Checksums for the launcher and desktop file are local (PKGBUILD:36-37): brave-bin.sh and brave-browser.desktop are shipped in the AUR repo with no upstream to verify against. They look benign (the wrapper only reads ~/.config/brave-flags.conf and execs the browser; the desktop file only holds launcher entries). Check: read both files yourself; I found no network access, hidden code or obfuscation.
+- Binary not verified by signature (PKGBUILD:32-33): Only sha256 sums from the maintainer protect the zip, with no GPG or upstream hash cross-check. Check: compare the sha256 with the one on the GitHub release page for v1.99.57.
+- Unusual version/epoch (PKGBUILD:13,15): epoch=1 with version 1.99.57 is unusual but not malicious. Check: compare with the version listed at brave.com/linux or the GitHub releases page.
+

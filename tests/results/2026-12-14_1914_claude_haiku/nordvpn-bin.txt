@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+nordvpn-bin: Official NordVPN binary .deb from repo.nordvpn.com (matching nordvpn.com) with SHA256 checksums for every architecture, and a routine install script that only creates library symlinks and clears immutable attributes on its own data directory.
+

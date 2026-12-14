@@ -1,0 +1,6 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+
+miniconda3: Official Anaconda installer URLs with sha512 checksums for both architectures, and the install script only prints instructions without changing any files.
+

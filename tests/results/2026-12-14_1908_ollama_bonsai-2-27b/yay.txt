@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+yay: Routine AUR helper package with standard GitHub source, checksum, and Go build.
+

@@ -1,0 +1,9 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+spotify: Official Spotify client package whose .deb is pinned by SHA-512 and signed-repo checks, but it downloads over plain HTTP and the build step appears to be incomplete.
+- Plain HTTP sources (PKGBUILD:29-36): The .deb, Release, Release.gpg and Packages files come from http://repository.spotify.com, so the transfer is unencrypted. A network attacker could swap files, but the pinned .deb hash and the GPG and hash checks in prepare() should catch that. Check: Import the key from the https URL in the comment at PKGBUILD:46, then confirm that `gpg --verify` on the downloaded Release and Release.sig passes and that the .deb's sha512 matches PKGBUILD:32.
+- Checksums skipped for signed index files (PKGBUILD:61-62, .SRCINFO:36-38): Release, Release.sig and Packages are SKIP. This is intended, since the GPG signature and the hash chain in prepare() cover them, but it is a non-VCS SKIP. Check: After download, verify the Release signature and confirm the Packages sha256 listed in Release matches the downloaded file.
+- Build step never unpacks the .deb (PKGBUILD:76): package() runs `tar -xzf data.tar.gz`, but nothing extracts the .deb first, so the build will probably fail. This is a correctness bug, not a hidden payload. Check: Run `makepkg` in an empty scratch directory and read the error, or run `ar t` on the .deb to see its contents.
+- Unreviewed proprietary binary (PKGBUILD:29): The package installs Spotify's closed-source client from upstream. I could not inspect that binary here, so the code itself is not verified. Check: Compare the .deb's sha512 with the Packages entry Spotify publishes, and only install if you trust upstream.
+

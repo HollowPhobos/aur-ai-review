@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+pipes.sh: The package uses a direct source download with a checksum, has no network operations in the build process, and no suspicious behavior detected.
+

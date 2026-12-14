@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+miniconda3: The package downloads a verified installer script and installs it to /opt/miniconda3 without executing arbitrary code or modifying system-wide settings.
+

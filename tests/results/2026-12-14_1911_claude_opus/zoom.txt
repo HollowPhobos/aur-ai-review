@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+zoom: Repackages Zoom's official prebuilt Linux client from zoom.us with a pinned sha512 checksum, copies the files into the package, and has no install script, no extra downloads and no hidden code.
+

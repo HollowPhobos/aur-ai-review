@@ -1,0 +1,12 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: YELLOW
+spotify: Routine-looking Spotify repackaging of the official .deb with a PGP-signed hash chain, but all sources use plain HTTP and the chain relies on a key you must verify.
+
+- Plain HTTP sources (PKGBUILD:29,34-36): The .deb, Release, Release.gpg and Packages files are all fetched over http://, so they can be tampered with in transit. The Release file's signature check is the only protection. Check: Confirm the PGP key E1096BCB...C83A matches the one published by Spotify and that makepkg reports the Release.sig as valid (not skipped).
+- SKIP checksums on downloaded files (PKGBUILD:42, 61-62): The Release and Packages files are not pinned (SKIP); the Release.gpg signature is verified via validpgpkeys, and the .deb hash is then checked in prepare() against Packages, which is checked against Release. The chain is sound only if the signature is actually verified. Check: Build with signature checking enabled (no --skippgpcheck) and confirm the "Release" file passes verification.
+- Fragile hash validation (PKGBUILD:66-72): The prepare() hash extraction uses grep/tail/head/awk on fetched text. It is not malicious, but it is fragile, and a parsing mismatch would fail the build rather than bypass it. Check: Read through it once and confirm the checks pass in the build output.
+- Proprietary binary (PKGBUILD:76): The package unpacks Spotify's closed-source binary to /opt/spotify, which cannot be audited. Check: Install only if you trust Spotify as the vendor. This is the same as the official client.
+
+No .install script, no obfuscation, no prompt injection, and no network access beyond source download. The maintainers (Heusel and Candau) are Arch Linux developers, and the launcher script and protocol file are benign.
+

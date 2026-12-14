@@ -1,0 +1,7 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: YELLOW
+teamviewer: All-In-One Software for Remote Support and Online Meetings
+- Runs downloaded code (PKGBUILD:48): The script executes `./opt/teamviewer/tv_bin/script/teamviewer_setup checklibs` during the build process. While it's a check script, executing arbitrary binaries from a debian package during build is a risk. Check: Verify the contents of the `teamviewer_setup` script in the extracted `.deb` file.
+- Filesystem modification (teamviewer.install:11): The `post_remove` hook manually deletes `/opt/teamviewer`. This is generally discouraged in Arch as the package manager should handle file removal. Check: Ensure the package is fully removed by `pacman -Rs`.
+

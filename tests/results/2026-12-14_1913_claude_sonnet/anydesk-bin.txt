@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+anydesk-bin: Repackages the official AnyDesk tarballs from download.anydesk.com with pinned sha256 checksums, no .install script, and a plain package() that only installs files (binary, desktop entry, polkit policy, icon, license, and a systemd unit that is not auto-enabled).
+

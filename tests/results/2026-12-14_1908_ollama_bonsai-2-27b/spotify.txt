@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+spotify: Routine AUR package for Spotify with standard checksums, GPG verification, and no suspicious build-time code execution.
+

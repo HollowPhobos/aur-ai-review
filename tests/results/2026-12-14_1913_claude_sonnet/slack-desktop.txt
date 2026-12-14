@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+slack-desktop: Repackages Slack's official .deb from downloads.slack-edge.com with b2sums set, no .install script, and a small patch that only changes the .desktop Exec and Icon lines.
+

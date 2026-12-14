@@ -1,0 +1,5 @@
+:: Ollama (qwen3:8b) reviews 1 package(s)...
+
+VERDICT: GREEN
+teamviewer: No suspicious activity detected; package uses official sources, has valid checksums, and no network operations or hidden commands.
+

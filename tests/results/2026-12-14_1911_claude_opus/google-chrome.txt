@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+google-chrome: Routine repackaging of Google's official Chrome .deb from dl.google.com with real checksums, a simple launcher wrapper, and an install script that only prints notes.
+

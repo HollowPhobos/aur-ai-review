@@ -1,0 +1,8 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: YELLOW
+miniconda3: Mini version of Anaconda Python distribution
+
+- Runs downloaded code (PKGBUILD:29): The installer script is executed during the build process. While standard for Miniconda, it executes a large shell script from a remote source that performs system-level configurations. Check: Verify the integrity of the downloaded `.sh` file against the provided sha512sums.
+- Post-install instructions (miniconda3.install:1-11): The script provides instructions to modify shell configuration files or create system-wide symlinks. Check: Ensure you manually review the suggested commands before executing them.
+

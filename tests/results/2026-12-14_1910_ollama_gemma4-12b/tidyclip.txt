@@ -1,0 +1,10 @@
+:: Ollama (gemma4:12b) reviews 1 package(s)...
+
+VERDICT: RED
+tidyclip: Lightweight clipboard history daemon
+
+- Source from fork (PKGBUILD:12-13): The package uses a personal fork instead of the official upstream repository. Check: Verify the legitimacy of the fork at the provided URL.
+- Checksums disabled (PKGBUILD:15-16): The build uses 'SKIP' for checksums, allowing any modified code to be executed during build. Check: Manually verify the integrity of the downloaded archive.
+- Persistence via systemd (tidyclip.install:2): The install script enables a systemd service globally. Check: Review the service file for any unauthorized network activity or data exfiltration.
+- Remote sync URL (tidyclip.service:5): The service points to a non-standard sync URL, which could be used to exfiltrate clipboard data. Check: Inspect the binary's behavior regarding the `--sync-url` flag.
+

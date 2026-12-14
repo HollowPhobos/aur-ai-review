@@ -1,0 +1,5 @@
+:: Claude reviews 1 package(s)...
+
+VERDICT: GREEN
+spotify: Routine repackaging of Spotify's official Debian package from repository.spotify.com. The skipped checksums apply only to the repo's Release and Packages index files, and the build checks them through Spotify's signed Release file, which in turn checks the .deb. The .deb also has a fixed checksum. There is no install script, nothing runs from the network, and the launcher script is benign.
+

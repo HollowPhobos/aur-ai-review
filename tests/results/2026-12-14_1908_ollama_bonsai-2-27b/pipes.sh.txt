@@ -1,0 +1,5 @@
+:: Ollama (bonsai-2:27b) reviews 1 package(s)...
+
+VERDICT: GREEN
+pipes.sh: Routine AUR package for a terminal screensaver with a standard GitHub source URL, valid checksum, and no suspicious build steps.
+
